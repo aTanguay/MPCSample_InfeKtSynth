@@ -1,0 +1,515 @@
+{
+  "name": "InfeKt",
+  "params": [
+    {
+      "key": "Cutoff",
+      "name": "Cutoff",
+      "min": 0,
+      "max": 127,
+      "default": 66,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Reso",
+      "name": "Reso",
+      "min": 0,
+      "max": 127,
+      "default": 39,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "EnvAmt",
+      "name": "EnvAmt",
+      "min": 0,
+      "max": 127,
+      "default": 67,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Cut2",
+      "name": "Cut2",
+      "min": 0,
+      "max": 127,
+      "default": 42,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Reso2",
+      "name": "Reso2",
+      "min": 0,
+      "max": 127,
+      "default": 8,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Env2",
+      "name": "Env2",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Drive",
+      "name": "Drive",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Chorus",
+      "name": "Chorus",
+      "min": 0,
+      "max": 127,
+      "default": 41,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Phaser",
+      "name": "Phaser",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "FXMode",
+      "name": "FXMode",
+      "min": 0,
+      "max": 25,
+      "default": 2,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Send",
+      "name": "Send",
+      "min": 0,
+      "max": 127,
+      "default": 64,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Fdbk",
+      "name": "Fdbk",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Time",
+      "name": "Time",
+      "min": 0,
+      "max": 127,
+      "default": 52,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Decay",
+      "name": "Decay",
+      "min": 0,
+      "max": 127,
+      "default": 108,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Room",
+      "name": "Room",
+      "min": 0,
+      "max": 127,
+      "default": 3,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Shine",
+      "name": "Shine",
+      "min": 0,
+      "max": 127,
+      "default": 119,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "ShMod",
+      "name": "ShMod",
+      "min": 0,
+      "max": 127,
+      "default": 37,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Tone",
+      "name": "Tone",
+      "min": 0,
+      "max": 127,
+      "default": 43,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Attack",
+      "name": "Attack",
+      "min": 0,
+      "max": 127,
+      "default": 99,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Sustain",
+      "name": "Sustain",
+      "min": 0,
+      "max": 127,
+      "default": 105,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Release",
+      "name": "Release",
+      "min": 0,
+      "max": 127,
+      "default": 104,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "AmpDec",
+      "name": "AmpDec",
+      "min": 0,
+      "max": 127,
+      "default": 61,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "FAtk",
+      "name": "FAtk",
+      "min": 0,
+      "max": 127,
+      "default": 62,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "FDecay",
+      "name": "FDecay",
+      "min": 0,
+      "max": 127,
+      "default": 99,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Type1",
+      "name": "Type1",
+      "min": 0,
+      "max": 7,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Type2",
+      "name": "Type2",
+      "min": 0,
+      "max": 3,
+      "default": 1,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Route",
+      "name": "Route",
+      "min": 0,
+      "max": 3,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Shape1",
+      "name": "Shape1",
+      "min": 0,
+      "max": 127,
+      "default": 64,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Shape2",
+      "name": "Shape2",
+      "min": 0,
+      "max": 127,
+      "default": 64,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Balance",
+      "name": "Balance",
+      "min": 0,
+      "max": 127,
+      "default": 72,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Semi1",
+      "name": "Semi1",
+      "min": 0,
+      "max": 127,
+      "default": 64,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Semi2",
+      "name": "Semi2",
+      "min": 0,
+      "max": 127,
+      "default": 64,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Detune",
+      "name": "Detune",
+      "min": 0,
+      "max": 127,
+      "default": 18,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Sub",
+      "name": "Sub",
+      "min": 0,
+      "max": 127,
+      "default": 68,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "FM",
+      "name": "FM",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Noise",
+      "name": "Noise",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "LFO1",
+      "name": "LFO1",
+      "min": 0,
+      "max": 127,
+      "default": 48,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "LFO2",
+      "name": "LFO2",
+      "min": 0,
+      "max": 127,
+      "default": 48,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "LFO3",
+      "name": "LFO3",
+      "min": 0,
+      "max": 127,
+      "default": 60,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Unison",
+      "name": "Unison",
+      "min": 0,
+      "max": 15,
+      "default": 3,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Width",
+      "name": "Width",
+      "min": 0,
+      "max": 127,
+      "default": 48,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Spread",
+      "name": "Spread",
+      "min": 0,
+      "max": 127,
+      "default": 127,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Dist",
+      "name": "Dist",
+      "min": 0,
+      "max": 11,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Sat",
+      "name": "Sat",
+      "min": 0,
+      "max": 14,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Color",
+      "name": "Color",
+      "min": 0,
+      "max": 127,
+      "default": 81,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Keys",
+      "name": "Keys",
+      "min": 0,
+      "max": 5,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Glide",
+      "name": "Glide",
+      "min": 0,
+      "max": 127,
+      "default": 0,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Arp",
+      "name": "Arp",
+      "min": 0,
+      "max": 6,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Program",
+      "name": "Program",
+      "min": 0,
+      "max": 255,
+      "default": 0,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": false
+    },
+    {
+      "key": "Voices",
+      "name": "Voices",
+      "min": 1,
+      "max": 16,
+      "default": 8,
+      "display": "int",
+      "dynamic_display": true,
+      "automatable": true
+    },
+    {
+      "key": "Output",
+      "name": "Output",
+      "min": 0,
+      "max": 127,
+      "default": 100,
+      "display": "float",
+      "dynamic_display": true,
+      "automatable": true
+    }
+  ]
+}

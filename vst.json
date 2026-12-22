@@ -1,0 +1,22 @@
+{
+  "name": "InfeKt",
+  "vendor": "CartRack",
+  "uid": "IkS1",
+  "version": 21,
+  "so": "infekt.so",
+  "params": "params.json",
+  "programs": {
+    "param": "Program"
+  },
+  "nrpn": false,
+  "defines": {
+    "NO_ENGINE_CHANGED": 1,
+    "HAS_SONG_POS": 1
+  },
+  "build": {
+    "root": ".",
+    "sources": [
+      "port.c"
+    ]
+  }
+}

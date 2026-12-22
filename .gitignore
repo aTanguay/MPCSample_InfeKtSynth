@@ -1,0 +1,12 @@
+/build/
+/node_modules/
+/.venv/
+__pycache__/
+*.pyc
+.DS_Store
+*.dSYM/
+*.o
+*.so
+*.zip
+*.star
+*.patch

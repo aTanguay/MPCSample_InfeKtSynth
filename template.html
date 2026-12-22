@@ -1,0 +1,122 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>FMini • Voice lab 0.0.2</title>
+<style>
+*{box-sizing:border-box}body{background:#141415;color:#f6e8cc;font:15px Helvetica,Arial;margin:8vh auto;width:min(94%,700px);text-align:center}
+main{background:repeating-linear-gradient(86deg,#67331e,#92502e 5px,#703920 9px,#482214 15px);padding:0 3%;border-radius:10px;box-shadow:0 20px 40px #0009}
+article{background:linear-gradient(130deg,#373636,#171719);padding:5%;box-shadow:0 0 8px black}
+header,nav,section{display:flex;align-items:center;justify-content:space-between;gap:5px}
+h1{font:bold italic 34px Georgia;letter-spacing:-2px;margin:0}small,p,legend{letter-spacing:2px;font-size:11px}legend{padding:0 12px}fieldset{margin:25px 0;border:1px solid #cabda2;border-radius:7px;padding:20px 0}
+label{width:33%;font:bold clamp(10px,2vw,14px) Helvetica;text-transform:uppercase}
+.dial{width:70%;aspect-ratio:1;margin:12px auto;border-radius:50%;background:repeating-conic-gradient(from -1deg,#eee0c4 0 2deg,transparent 2deg 30deg);display:grid;place-items:center;touch-action:none;cursor:ns-resize}
+i{width:86%;height:86%;border-radius:50%;display:block;background:radial-gradient(circle,#eee 0%,#999 49%,#111 51% 61%,transparent 62%),repeating-conic-gradient(#070707 0 4deg,#292929 4deg 8deg);box-shadow:0 6px 9px #000a;position:relative}
+i:before{content:'';position:absolute;background:#fff6dd;width:4%;height:14%;left:48%;top:1%}
+output{color:#ffad64;font:16px monospace}button,select{background:#eee0c4;color:#201d18;border:0;border-radius:3px;padding:10px 8px;font-weight:bold;box-shadow:0 4px #080808;cursor:pointer}button:active{transform:translateY(2px)}#hold{background:#ea752e}#hold.on{box-shadow:0 0 14px #ff812d}#load{background:#91bad1}footer{line-height:1.7;color:#c5bda9;margin:20px}
+fieldset{position:relative;min-width:0}
+article{container-type:inline-size}
+section{user-select:none;-webkit-user-select:none}
+label{font-size:clamp(11px,3.6cqw,18px)}
+output{font:bold clamp(14px,5cqw,24px) monospace}
+.dial:focus-visible{outline:2px solid #ffad64;outline-offset:4px}
+#focus{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#393531,#1b1a19);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2cqw;opacity:0;transition:opacity .14s ease-out}
+#focus.active{opacity:1;transition:none}
+#param{font:bold 5.4cqw Helvetica,Arial;letter-spacing:.07em;text-transform:uppercase}
+#big{font:bold 17cqw/1 Helvetica,Arial;font-variant-numeric:tabular-nums;color:#ffb56a;letter-spacing:-.04em}
+#meter{width:76%;height:1.5cqw;background:#605c53}
+#fill{background:#ffad64;height:100%;transform-origin:left}
+#position{display:flex;gap:2cqw}
+#position b{width:7cqw;height:1.4cqw;background:#615d55}
+#position .lit{background:#fff0d0}
+@container(max-width:390px){small{display:none}legend{font-size:11px;letter-spacing:1px;padding:0 4px}button,select{padding:10px 6px;font-size:12px}h1{font-size:26px}nav{gap:3px}}
+@media(max-width:480px){body{margin:4vh auto}article{padding:4% 3%}}
+@media(prefers-reduced-motion:reduce){#focus{transition:none}}
+</style>
+<main><article><header><h1>FMini</h1><small>VOICE LAB</small><select id="bank" aria-label="Patch"></select></header>
+<fieldset><legend></legend><section></section>
+<div id="focus" aria-hidden="true"><div id="position"><b></b><b></b><b></b></div><div id="param"></div><div id="big"></div><div id="meter"><div id="fill"></div></div></div></fieldset>
+<nav><button id="prev">◀</button><button id="next">▶</button><button id="hold">HOLD</button><button id="save">SAVE</button><button id="load">LOAD</button><input hidden type=file accept=".json" id="file"></nav></article></main>
+<footer id="msg">Play A S D F G H J K or press HOLD · Drag or scroll dials · [ ] pages<br>Web Audio sketch · Original FMini DSP pending</footer>
+<script>
+const pages=['Filter','Oscillator levels','Amplifier','Tuning & output']
+const keys=['Cutoff','Resonance','Contour','Osc 1','Osc 2','Osc 3','Attack','Decay','Sustain','Detune','Spread','Volume']
+const patches={'Copper Bass':[30,38,68,90,55,20,0,26,45,9,5,65],'Soft Brass':[48,19,45,78,68,42,22,42,72,40,35,54],'Lake Haze':[35,24,30,71,72,50,64,70,85,70,62,50],'Init':[65,0,0,80,0,0,0,0,100,0,0,55]}
+function decode(p){
+ if(p.version!==1||p.engine!=='fmini-lab'||!p.values)throw Error('Wrong patch format')
+ return keys.map(k=>{let v=p.values[k];if(!Number.isInteger(v)||v<0||v>100)throw Error('Invalid '+k);return v})
+}
+function encode(a){return {version:1,engine:'fmini-lab',values:Object.fromEntries(keys.map((k,i)=>[k,a[i]]))}}
+// UI
+const $=s=>document.querySelector(s),bank=$('#bank')
+for(let name of Object.keys(patches))bank.add(new Option(name,name))
+let a=patches[bank.value].slice(),page=0,ctx,voice,held=false,key=''
+function stop(){if(!voice)return
+ let t=ctx.currentTime;voice.out.gain.cancelScheduledValues(t);voice.out.gain.setTargetAtTime(0,t,.022)
+ voice.os.forEach(o=>o.stop(t+.2));voice=null}
+function update(start=false){
+ if(!voice)return
+ let {os,g,f,out,hz}=voice,t=ctx.currentTime
+ os.forEach((o,i)=>{o.frequency.setTargetAtTime(hz*[1,1,.5][i],t,.01);o.detune.setTargetAtTime([0,a[9]*.25,-a[10]*.4][i],t,.01);g[i].gain.setTargetAtTime(a[i+3]/100,t,.01)})
+ f.Q.value=a[1]*.13
+ let cut=65*2**(a[0]/14),amp=a[11]*.00085,peak=t+.005+a[6]*.016
+ for(let [p,hi,lo] of [[f.frequency,Math.min(16000,cut*(1+a[2]/15)),cut],[out.gain,amp,amp*a[8]/100]]){
+ p.cancelScheduledValues(t)
+ if(start){p.setValueAtTime(p===out.gain?0:cut,t);p.linearRampToValueAtTime(hi,peak)}
+ p.setTargetAtTime(lo,start?peak:t,start?.015+a[7]*.006:.025)
+ }}
+function play(n){stop();ctx??=new AudioContext();ctx.resume()
+ let f=ctx.createBiquadFilter(),out=ctx.createGain(),g=[],os=[]
+ out.gain.value=0;f.connect(out).connect(ctx.destination)
+ for(let i=0;i<3;i++){let o=ctx.createOscillator(),v=ctx.createGain();o.type='sawtooth';o.connect(v).connect(f);os.push(o);g.push(v)}
+ voice={f,out,g,os,hz:110*2**(n/12)};update(true);os.forEach(o=>o.start())}
+let timer,active=-1
+function dismiss(){
+ clearTimeout(timer);active=-1
+ $('#focus').classList.remove('active')
+}
+function linger(){clearTimeout(timer);timer=setTimeout(dismiss,1050)}
+function show(j,dragging){
+ clearTimeout(timer);active=j
+ $('#param').textContent=keys[j]
+ $('#big').textContent=display(j)
+ $('#fill').style.transform='scaleX('+a[j]/100+')'
+ Array.from($('#position').children).forEach((el,i)=>el.classList.toggle('lit',i===j%3))
+ $('#focus').classList.add('active')
+ if(!dragging)linger()
+}
+function display(j){
+ const v=a[j]
+ if(j===0){const hz=65*2**(v/14);return hz<1000?Math.round(hz)+' Hz':(hz/1000).toFixed(2)+' kHz'}
+ if(j===6||j===7)return Math.round(j===6?5+16*v:15+6*v)+' ms'
+ if(j===9||j===10)return Number((v*(j===9?.25:-.4)).toFixed(2))+' ct'
+ return v+'%'
+}
+function draw(){
+ dismiss()
+ $('legend').textContent='0'+(page+1)+' / '+pages[page].toUpperCase()
+ let s=$('section');s.replaceChildren()
+ for(let j=page*3;j<page*3+3;j++){
+ let l=document.createElement('label');l.innerHTML=keys[j]+'<div class=dial tabindex=0 role=slider><i></i></div><output></output>';s.append(l)
+ let d=l.querySelector('div');d.setAttribute('aria-label',keys[j])
+ function paint(){d.firstChild.style.transform='rotate('+(a[j]*3-150)+'deg)';d.setAttribute('aria-valuenow',a[j]);d.setAttribute('aria-valuetext',display(j));l.lastChild.value=display(j)}
+ function edit(v,dragging=false){a[j]=Math.max(0,Math.min(100,Math.round(v)));paint();update();show(j,dragging)}
+ paint();let y,b
+ d.onpointerdown=e=>{y=e.clientY;b=a[j];d.setPointerCapture(e.pointerId);show(j,true)}
+ d.onpointermove=e=>{if(d.hasPointerCapture(e.pointerId))edit(b+(y-e.clientY)*.65,true)}
+ d.onlostpointercapture=()=>{if(active===j)linger()}
+ d.onwheel=e=>{e.preventDefault();edit(a[j]-Math.sign(e.deltaY))}
+ d.ondblclick=()=>edit(patches.Init[j])
+ d.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();edit(a[j]+(/Up|Right/.test(e.key)?1:-1))}}
+ }}
+$('#prev').onclick=()=>{page=(page+3)%4;draw()}
+$('#next').onclick=()=>{page=(page+1)%4;draw()}
+bank.onchange=()=>{a=patches[bank.value].slice();draw();if(held)play(0)}
+$('#hold').onclick=()=>{held=!held;$('#hold').classList.toggle('on',held);held?play(0):stop()}
+window.onblur=()=>{dismiss();key='';if(!held)stop()}
+window.onkeydown=e=>{
+ if(e.key==='Escape'){dismiss();return}
+ if(e.key==='['||e.key===']'){ $(e.key==='['?'#prev':'#next').click();return }
+ let i='asdfghjk'.indexOf(e.key);if(i<0||e.repeat||e.metaKey||e.ctrlKey)return;key=e.key;play([0,2,3,5,7,8,10,12][i])}
+window.onkeyup=e=>{if(key===e.key){key='';if(!held)stop()}}
+$('#save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(encode(a),null,2)],{type:'application/json'}));link.download='FMini-patch.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
+$('#load').onclick=()=>$('#file').click()
+$('#file').onchange=async e=>{try{a=decode(JSON.parse(await e.target.files[0].text()));bank.selectedIndex=-1;draw();if(held)play(0);$('#msg').textContent='Loaded '+e.target.files[0].name}catch(err){$('#msg').textContent=err.message}e.target.value=''}
+draw()
+</script>
